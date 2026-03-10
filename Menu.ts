@@ -1,9 +1,10 @@
 import * as readline from 'readline-sync';
 import { colors } from './src/util/Colors';
+import { Conta } from './src/model/Conta';
 
 export function main() {
     let opcao: number;
-
+    const contas: Conta[] = [];
     while (true) {
 
     console.log(colors.bg.black, colors.fg.yellow,
@@ -42,11 +43,21 @@ export function main() {
         case 1:
             console.log(colors.fg.whitestrong,
                 "\n\nCriar Conta\n\n", colors.reset);
+        const conta = new Conta();
+        conta.numero = readline.questionInt("Digite o número da conta: ");
+        conta.agencia = readline.questionInt("Digite o número da agência: ");
+        conta.tipo = readline.questionInt("Digite o tipo da conta (1 - Corrente, 2 - Poupança): ");
+        conta.titular = readline.question("Digite o nome do titular: ");
+        conta.saldo = readline.questionFloat("Digite o saldo inicial: ");
+        contas.push(conta);
             keyPress();
             break;
         case 2:
             console.log(colors.fg.cyanstrong,
                 "\n\nListar todas as Contas\n\n", colors.reset);
+            for (const conta of contas) {
+                conta.visualizar();
+            }
             keyPress();
             break;
         case 3:
@@ -57,6 +68,7 @@ export function main() {
         case 4:
             console.log(colors.fg.magenta,
                 "\n\nAtualizar dados da Conta\n\n", colors.reset);
+
             keyPress();
             break;
         case 5:

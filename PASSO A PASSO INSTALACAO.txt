@@ -1,0 +1,21 @@
+PROJETO CONTA BANCÁRIA
+
+1. PREPARAÇÃO AMBIENTE
+
+npm init -y // iniciando um ambiente git
+npm install -g typescript // instalacao do TS na máquina
+tsc -v // confirma versão do TS
+npm install -g ts-node // instalção do ts-node na máquina
+ts-node -v // confirma versão do ts-node
+tsc --init // inicializa um projeto TS
+
+npm install readline-sync // instala a biblioteca do readline-sync
+npm install @types/node // instalação do readline-sync para TypeScript
+npm install --save-dev @types/readline-sync // instalação do readline-sync para TypeScript
+npm list // verifica se todos os pacotes foram instalados
+
+touch .gitignore // cria arquivo .gitignore
+
+
+
+
