@@ -102,5 +102,4 @@ function keyPress(): void {
     readline.prompt();
 
 }
-
 main();
