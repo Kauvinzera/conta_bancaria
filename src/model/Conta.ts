@@ -14,8 +14,9 @@ export class Conta {
        // this._saldo = saldo;
     //}
 
-    constructor() {};
-
+        constructor() {
+            
+        }
         public get numero(): number {
             return this._numero;
         }
@@ -55,7 +56,7 @@ export class Conta {
         public set saldo(saldo: number) {
             this._saldo = saldo;
         }
-        
+
         public criarConta(numero: number, agencia: number, tipo: number, titular: string, saldo: number): void {
             this._numero = numero;
             this._agencia = agencia;
@@ -73,38 +74,27 @@ export class Conta {
         }
 
 
-        public transferir(destino: Conta, valor: number): boolean {
-            if (this._saldo > valor) {
-                this._saldo -= valor;
-                destino.depositar(valor);
-                console.log("Transferência realizada com sucesso.");
-                console.log("Saldo atual: R$ " + this._saldo.toFixed(2));
-                return true;
-            } else {
-                console.log("Saldo insuficiente para transferência.");
-                console.log("Saldo atual: R$ " + this._saldo.toFixed(2));
-                return false;
-            }
-        }
-
-
         public sacar(valor: number): boolean {
+            console.log("\nValor solicitado para saque: R$ " + valor.toFixed(2));
             if (this._saldo > valor) {
                 this._saldo -= valor
-                console.log("Saque realizado com sucesso.");
+                console.log("\nSaque realizado com sucesso.");
                 console.log("Saldo atual: R$ " + this._saldo.toFixed(2));
                 return true;
             } else {
-                console.log("Saldo insuficiente para saque.");
+                console.log("\nSaldo insuficiente para saque.");
                 console.log("Saldo atual: R$ " + this._saldo.toFixed(2));
                 return false;
             }
         }
 
         public depositar(valor: number): void {
+            console.log("\nValor solicitado para depósito: R$ " + valor.toFixed(2));
             this._saldo += valor;
+            console.log("\nDepósito realizado com sucesso.");
+            console.log("Saldo atual: R$ " + this._saldo.toFixed(2));
+            }
         
-        }
 
         public visualizar(): void {
 
