@@ -3,42 +3,30 @@ import { colors } from './src/util/Colors';
 import { Conta } from './src/model/Conta';
 import { ContaCorrente } from './src/model/ContaCorrente';
 import { ContaPoupanca } from './src/model/ContaPoupanca';
+import { ContaController } from './src/controller/ContaController';
 
 export function main() {
     let opcao: number;
-    const contas = new Array<Conta>();
+    let contas: ContaController = new ContaController();
 
-let conta1: Conta = new Conta();
-conta1.criarConta(1,123,1,"Adriana",10000);
+let conta1: ContaCorrente = new ContaCorrente();
+conta1.criarContaCorrente(1,123,1,"João da Silva",1000, 100);
 
 let conta2: ContaCorrente = new ContaCorrente();
-conta2.criarContaCorrente(2,123,1,"Mariana",15000, 1000 );
+conta2.criarContaCorrente(2,124,1,"Maria da Silva",2000, 100);
 
 let conta3: ContaPoupanca = new ContaPoupanca();
-conta3.criarContaPoupanca(3,123,2,"Victor",1000, 10);
+conta3.criarContaPoupanca(3,125,2,"Mariana dos Santos",4000, 12);
 
-contas.push(conta1);
-contas.push(conta2);
-contas.push(conta3);
+let conta4: ContaPoupanca = new ContaPoupanca();
+conta4.criarContaPoupanca(4,125,2,"Juliana Ramos",8000, 15);
 
-conta1.visualizar();
-conta1.sacar(10500);
-conta1.visualizar();
-conta1.depositar(5000);
-conta1.visualizar();
+contas.cadastrar(conta1);
+contas.cadastrar(conta2);
+contas.cadastrar(conta3);
+contas.cadastrar(conta4);
 
-conta2.visualizar();
-conta2.sacar(2000);
-conta2.visualizar();
-conta2.depositar(1000);
-conta2.visualizar();
-
-conta3.visualizar();
-conta3.sacar(200);
-conta3.visualizar();
-conta3.depositar(1000);
-conta3.visualizar();
-
+contas.listarTodas();
 
     while (true) {
 
@@ -79,32 +67,30 @@ conta3.visualizar();
         case 1:
             console.log(colors.fg.whitestrong,
                 "\n\nCriar Conta\n\n", colors.reset);
-                let opcao = readline.questionInt("Digite o tipo da conta (1 - Corrente, 2 - Poupança): ");
+                let opcao = readline.questionInt(colors.fg.blue + "Digite o tipo da conta (1 - Corrente, 2 - Poupanca): " + colors.reset);
                   
                 switch (opcao) {
                     case 1:
                         let contaCorrente = new ContaCorrente();
-                        contaCorrente.numero = readline.questionInt("Digite o número da conta: ");
-                        contaCorrente.agencia = readline.questionInt("Digite o número da agência: ");
+                        contaCorrente.agencia = readline.questionInt("Digite o numero da agencia: ");
                         contaCorrente.tipo = 1;
                         contaCorrente.titular = readline.question("Digite o nome do titular: ");
                         contaCorrente.saldo = readline.questionFloat("Digite o saldo inicial: ");
-                        contaCorrente.limite = readline.questionFloat("Digite o limite de crédito: ");
-                        contas.push(contaCorrente);
+                        contaCorrente.limite = readline.questionFloat("Digite o limite de credito: ");
+                        contas.cadastrar(contaCorrente);
                         break;
                     case 2: 
                         let contaPoupanca = new ContaPoupanca();
-                        contaPoupanca.numero = readline.questionInt("Digite o número da conta: ");
-                        contaPoupanca.agencia = readline.questionInt("Digite o número da agência: ");
+                        contaPoupanca.agencia = readline.questionInt("Digite o numero da agencia: ");
                         contaPoupanca.tipo = 2;
                         contaPoupanca.titular = readline.question("Digite o nome do titular: ");
                         contaPoupanca.saldo = readline.questionFloat("Digite o saldo inicial: ");
-                        contaPoupanca.aniversario = readline.questionInt("Digite o dia do aniversário: ");
-                        contas.push(contaPoupanca);
+                        contaPoupanca.aniversario = readline.questionInt("Digite o dia do aniversario: ");
+                        contas.cadastrar(contaPoupanca);
                         break;
                     default:
                         console.log(colors.fg.red,
-                            "\n\nTipo de conta inválido. Por favor, escolha 1 para Corrente ou 2 para Poupança.\n\n", colors.reset);
+                            "\n\nTipo de conta invalido. Por favor, escolha 1 para Corrente ou 2 para Poupanca.\n\n", colors.reset);
                         break;
                 }
             keyPress();
@@ -112,14 +98,12 @@ conta3.visualizar();
         case 2:
             console.log(colors.fg.cyanstrong,
                 "\n\nListar todas as Contas\n\n", colors.reset);
-            for (let conta of contas) {
-                conta.visualizar();
-            }
+            contas.listarTodas();
             keyPress();
             break;
         case 3:
             console.log(colors.fg.yellowstrong,
-                "\n\nConsultar dados da Conta - por Número\n\n", colors.reset);
+                "\n\nConsultar dados da Conta - por Numero\n\n", colors.reset);
             keyPress();
             break;
         case 4:
@@ -141,17 +125,17 @@ conta3.visualizar();
             break;
         case 7:
             console.log(colors.fg.greenstrong,
-                "\n\nDepósito\n\n", colors.reset);
+                "\n\nDeposito\n\n", colors.reset);
             keyPress();
             break;
         case 8:
             console.log(colors.fg.whitestrong,
-                "\n\nTransferência entre Contas\n\n", colors.reset);
+                "\n\nTransferencia entre Contas\n\n", colors.reset);
             keyPress();
             break;
         default:
             console.log(colors.fg.red,
-                "\n\nOpção Inválida\n\n", colors.reset);
+                "\n\nOpção Invalida\n\n", colors.reset);
             keyPress();
             break;
     }
