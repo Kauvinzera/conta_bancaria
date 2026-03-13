@@ -104,17 +104,52 @@ contas.listarTodas();
         case 3:
             console.log(colors.fg.yellowstrong,
                 "\n\nConsultar dados da Conta - por Numero\n\n", colors.reset);
+                console.log(" ");
+                let numeroConta = readline.questionInt("Digite o numero da conta que deseja consultar: ");
+                contas.procurarPorNumero(numeroConta)
             keyPress();
             break;
         case 4:
             console.log(colors.fg.magenta,
                 "\n\nAtualizar dados da Conta\n\n", colors.reset);
+                console.log(" ");
+                let numeroContaUp = readline.questionInt("Digite o numero da conta:");
+                let conta = contas.buscarNoArray(numeroContaUp);
+
+                if (conta != null) {
+                    if (conta instanceof ContaCorrente) {
+                        console.log(colors.fg.blue, "\nAtualizando conta corrente com numero: " + numeroContaUp, colors.reset);
+                        conta.agencia = readline.questionInt("Digite o numero da agencia: ");
+                        conta.tipo = 1;
+                        conta.titular = readline.question("Digite o nome do titular: ");
+                        conta.saldo = readline.questionFloat("Digite o saldo inicial: ");
+                        conta.limite = readline.questionFloat("Digite o limite de credito: ");
+                        contas.atualizar(conta);
+                    }
+                    if (conta instanceof ContaPoupanca) {
+                        console.log(colors.fg.blue, "\nAtualizando conta poupança com numero: " + numeroContaUp, colors.reset);
+                        conta.agencia = readline.questionInt("Digite o numero da agencia: ");
+                        conta.tipo = 2;
+                        conta.titular = readline.question("Digite o nome do titular: ");
+                        conta.saldo = readline.questionFloat("Digite o saldo inicial: ");
+                        conta.aniversario = readline.questionInt("Digite o dia do aniversario: ");
+                        contas.atualizar(conta);
+                    }
+                } else {
+                    console.log(colors.fg.red,
+                        "\n\nConta nao encontrada.\n\n", colors.reset);
+                }
 
             keyPress();
             break;
         case 5:
             console.log(colors.fg.whitestrong,
                 "\n\nApagar Conta\n\n", colors.reset);
+                
+                console.log(" ");
+                let numeroCoontaDel = readline.questionInt("Digite o numero da conta que deseja apagar: "); 
+                contas.deletar(numeroCoontaDel);
+
             keyPress();
             break;
         case 6:

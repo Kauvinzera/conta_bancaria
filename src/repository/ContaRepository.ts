@@ -11,7 +11,7 @@ export interface ContaRepository {
     procurarPorNumero(numero: number): void;
     listarTodas(): void;
     cadastrar(conta: Conta): void;
-    atualizar(numero: Conta): void;
+    atualizar(conta: Conta): void;
     deletar(numero: number): void;
 
     //Métodos para movimentação financeira
