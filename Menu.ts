@@ -145,27 +145,45 @@ contas.listarTodas();
         case 5:
             console.log(colors.fg.whitestrong,
                 "\n\nApagar Conta\n\n", colors.reset);
-                
+
                 console.log(" ");
-                let numeroCoontaDel = readline.questionInt("Digite o numero da conta que deseja apagar: "); 
-                contas.deletar(numeroCoontaDel);
+                let numeroContaDel = readline.questionInt("Digite o numero da conta que deseja apagar: "); 
+                contas.deletar(numeroContaDel);
 
             keyPress();
             break;
         case 6:
             console.log(colors.fg.cyanstrong,
                 "\n\nSaque\n\n", colors.reset)
-                
+
+                let numeroContaSaque = readline.questionInt("Digite o numero da conta para realizar o saque: ");
+                let valorSaque = readline.questionFloat("Digite o valor do saque: ");
+
+                contas.sacar(numeroContaSaque, valorSaque);
+
             keyPress();
             break;
         case 7:
             console.log(colors.fg.greenstrong,
                 "\n\nDeposito\n\n", colors.reset);
+
+                let numeroContaDep = readline.questionInt("Digite o numero da conta para realizar o deposito: ");
+                let valorDep = readline.questionFloat("Digite o valor do deposito: ");
+
+                contas.depositar(numeroContaDep, valorDep);
+
             keyPress();
             break;
         case 8:
             console.log(colors.fg.whitestrong,
                 "\n\nTransferencia entre Contas\n\n", colors.reset);
+
+                let numeroContaOrigem = readline.questionInt("Digite o numero da conta de origem: ");
+                let numeroContaDestino = readline.questionInt("Digite o numero da conta de destino: ");
+                let valorTransf = readline.questionFloat("Digite o valor em R$ a ser transferido: ");
+
+                contas.transferir(numeroContaOrigem, numeroContaDestino, valorTransf);
+
             keyPress();
             break;
         default:
